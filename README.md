@@ -17,15 +17,16 @@ python scripts/fetch_dataset.py
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open **http://localhost:8000**. Use Quick demo to create a fresh isolated synthetic user; or sign up/log in. Choose a city, diet, allergens and budget. Try:
+## 🚀 Live Demo
 
-> order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-brightgreen?style=for-the-badge)](https://twiggy-genie-l4gh.onrender.com)
 
-Choose Bengaluru, vegetarian, budget ₹500, peanut allergy for the benchmark example. Genie shows a proposal; send **yes** only after reviewing it. Try "make it two", "swap the paneer for something less spicy", "track my order", or "clear my cart". The full UI is served by FastAPI, so npm is not required.
+- **Live Application:** https://twiggy-genie-l4gh.onrender.com
+- **MCP Endpoint:** https://twiggy-genie-l4gh.onrender.com/mcp
+- **API Documentation:** https://twiggy-genie-l4gh.onrender.com/docs
 
-- Interactive Commerce API docs: http://localhost:8000/docs
-- Health and dataset counts: http://localhost:8000/api/health
-- MCP: http://localhost:8000/mcp
+> Note: The application is hosted on Render's free tier.
+> The first request may take up to a minute or longer.
 
 ### PostgreSQL (optional locally; recommended for deployment)
 
