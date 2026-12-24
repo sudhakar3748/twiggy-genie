@@ -191,11 +191,28 @@ async def chat_plan(uid,token,text,queue):
                                 "spicy", "mild", "vegetarian", "veg",
                                 "jain", "nonveg", "food", "dish",
                                 "meal", "something", "anything",
-                                "healthy", "a", "some"
+                                "healthy", "a", "some", "dinner",
+                                "lunch", "breakfast", "snack",
+                                "dairy", "milk", "gluten", "wheat",
+                                "peanut", "peanuts", "nuts", "nut",
+                                "allergen", "free", "without", "no",
+                                "under", "budget", "calorie", "calories",
+                                "minutes", "rupees", "rs", "inr",
+                                "and", "for", "with", "less", "than"
                             }
+
+                            user_words = re.findall(r"[a-z0-9]+", full.lower())
+                            user_text = " ".join(user_words)
+
                             for key, value in inferred.items():
-                                words = set(re.findall(r"[a-z]+", value.lower()))
-                                if words and not words.issubset(generic_words):
+                                tokens = re.findall(r"[a-z0-9]+", value.lower())
+                                meaningful = {
+                                    word for word in tokens
+                                    if word.isalpha() and word not in generic_words
+                                }
+                                phrase = " ".join(tokens)
+
+                                if meaningful and (" " + phrase + " ") in (" " + user_text + " "):
                                     f[key] = value
                         if not (f or c or re.search(r"\b(?:lunch|dinner|meal|order|food|khana)\b",full.lower())):
                             s["clarification"]=full;action="clarify";reply="What dish or cuisine would you like me to look for?"
