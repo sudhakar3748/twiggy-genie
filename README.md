@@ -163,3 +163,34 @@ Replace placeholder username with your own actual account. The repository and de
 - **Bonus/G features:** SSE chat streaming, trace, live cart, simulated live delivery updates pushed into chat; basic Hinglish intent words and affirmative responses.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the data model, lifecycle, explicit design decisions and remaining production limitations.
+
+
+## Live Evaluation Results
+
+| Metric | Before fix | After fix |
+|---|---:|---:|
+| Tests executed | 40 | 40 |
+| Passed | 24 | 34 |
+| Success rate | 60% | 85% |
+| Constraint violations detected | 0 | 0 |
+| Average tool calls | 2.02 | 3.52 |
+| Average latency (ms) | 3663.92 | 4488.89 |
+
+Estimated cost for cases with known cost: USD 0.002789.
+Cases with unknown cost: 2.
+Complete cost is unavailable when fallback usage is unmeasured.
+
+The live agent uses Gemini with deterministic fallback.
+Grounded filter validation prevents generic preferences
+and hallucinated keywords from becoming dish-name filters.
+
+Full reports:
+- [Before improvement](evals/live_results_before_filter_fix.json)
+- [After improvement](evals/live_results.json)
+
+## AI Assistance Disclosure
+
+ChatGPT assisted with architecture, implementation,
+debugging and evaluation scripts. I configured deployment,
+applied improvements and ran live evaluations.
+
