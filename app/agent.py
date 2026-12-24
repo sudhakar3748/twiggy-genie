@@ -229,9 +229,26 @@ async def chat_plan(uid,token,text,queue):
         reply="I couldn't complete that safely. "+str(e).split("Error executing tool ")[-1][:350]
         action="blocked";s.update(pending=None,stage=0)
     except Exception as e:
-        reply="The ordering service is temporarily unavailable. No new order is being confirmed by Genie. Please check your order history before retrying."
-        action="service_error";s.update(pending=None,stage=0)
-        import logging;logging.exception("Genie request failed")
+        pending_errors = [e]
+        mcp_error = None
+
+        while pending_errors:
+            error = pending_errors.pop()
+            if isinstance(error, MCPError):
+                mcp_error = error
+                break
+            pending_errors.extend(getattr(error, "exceptions", ()))
+
+        if mcp_error:
+            reply = "I couldn't complete that safely. " + str(mcp_error).split("Error executing tool ")[-1][:350]
+            action = "blocked"
+        else:
+            reply = "The ordering service is temporarily unavailable. Please check your order history before retrying."
+            action = "service_error"
+            import logging
+            logging.exception("Genie request failed")
+
+        s.update(pending=None, stage=0)
     save(uid,s)
     # Stream visible answer chunks, separate from tool events (not model chain-of-thought).
     for word in re.findall(r"\S+\s*|\s+",reply):
