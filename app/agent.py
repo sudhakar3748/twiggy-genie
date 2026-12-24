@@ -187,7 +187,16 @@ async def chat_plan(uid,token,text,queue):
                         # take precedence, and model output never authorizes a mutation.
                         inferred,stats=await gemini_filters(full)
                         if not f:
-                            f.update(inferred)
+                            generic_words = {
+                                "spicy", "mild", "vegetarian", "veg",
+                                "jain", "nonveg", "food", "dish",
+                                "meal", "something", "anything",
+                                "healthy", "a", "some"
+                            }
+                            for key, value in inferred.items():
+                                words = set(re.findall(r"[a-z]+", value.lower()))
+                                if words and not words.issubset(generic_words):
+                                    f[key] = value
                         if not (f or c or re.search(r"\b(?:lunch|dinner|meal|order|food|khana)\b",full.lower())):
                             s["clarification"]=full;action="clarify";reply="What dish or cuisine would you like me to look for?"
                         else:
