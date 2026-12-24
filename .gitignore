@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+.local_secret
+.pytest_cache/
+node_modules/
+# Official challenge files are fetched at setup; do not redistribute in public repo without permission.
+data/twiggy_genie_v1/

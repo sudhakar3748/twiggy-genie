@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie — Your table, your way.</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="nav">
+    <div class="brand"><span class="logo">✳</span><div>Twiggy<span class="dot">.</span><small>GENIE</small></div></div>
+    <button class="new-chat" id="newChat">＋ New conversation</button>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" id="chatNav"><span>✦</span> Genie chat</button>
+    <button class="nav-item" id="ordersNav"><span>▤</span> My orders</button>
+    <button class="nav-item" id="profileNav"><span>⚙</span> Preferences</button>
+    <div class="nav-label">YOUR PREFERENCES</div>
+    <div class="profile-mini" id="profileMini"><p>Sign in to personalize your meals.</p></div>
+    <div class="nav-bottom"><span class="online"></span><span>Commerce connected<small>Secure MCP tools</small></span></div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><div class="eyebrow">YOUR AI FOOD CONCIERGE</div><h1>Genie <span>✦</span></h1></div><div class="top-actions"><button class="location" id="locationBtn">⌖ <span id="cityLabel">Select city</span></button><button class="avatar" id="accountBtn" aria-label="Account">G</button></div></header>
+    <div class="chat" id="chat" role="log" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <div class="hero-mark">✦</div>
+        <p class="eyebrow">GOOD FOOD, LESS SEARCHING</p>
+        <h2>What's on<br>your mind<span>.</span></h2>
+        <p>Tell me what you crave. I'll find food that fits your taste, diet, budget and delivery time.</p>
+        <div class="suggestions">
+          <button data-prompt="Find something spicy and vegetarian under ₹300 that arrives in 30 minutes, without peanuts."><b>🌶️ Something spicy</b><span>Vegetarian · under ₹300</span></button>
+          <button data-prompt="Find a light Jain lunch under 400."><b>🥗 A light lunch</b><span>Jain-friendly options</span></button>
+          <button data-prompt="Find a dessert under 150 without nuts."><b>🍮 Sweet cravings</b><span>Under ₹150</span></button>
+          <button data-prompt="Find Chinese food without soy."><b>🥢 Explore a cuisine</b><span>With allergy preferences</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="composer-wrap">
+      <div class="thinking" id="thinking" hidden><span></span><span></span><span></span> Genie is checking your preferences</div>
+      <form class="composer" id="chatForm"><textarea id="message" rows="1" maxlength="1200" placeholder="Tell Genie what you'd like to eat…" aria-label="Message Genie"></textarea><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form>
+      <div class="disclaimer"><span>◇</span> Always checks listed allergens and diet. Simulated orders, no real payments.</div>
+    </div>
+  </main>
+  <aside class="cart-panel">
+    <header><div><div class="eyebrow">YOUR ORDER</div><h2>Cart <span id="cartCount">0</span></h2></div><button class="text-btn" id="clearCart">Clear</button></header>
+    <div class="cart-scroll">
+      <div id="cartItems" class="empty-cart"><div class="bag">♧</div><b>Nothing in your cart yet</b><p>Ask Genie to find your next meal.</p></div>
+      <div id="orderTracking" hidden></div>
+      <div class="safety"><div class="shield">◇</div><div><b>Ordering with care</b><p>Every item is validated against your profile. Confirmation is required before placement.</p></div></div>
+    </div>
+    <div class="cart-summary"><div><span>Subtotal</span><b id="subtotal">₹0</b></div><div><span>Delivery fee <small>(demo)</small></span><b>₹0</b></div><div><span>Estimated delivery</span><b id="eta">—</b></div><div class="total"><span>Total</span><b id="total">₹0</b></div><button id="checkout" disabled>Review order <span>→</span></button><p id="checkoutHint">Your approval is always required.</p></div>
+  </aside>
+</div>
+<dialog id="accountDialog">
+  <form id="accountForm" class="dialog-body">
+    <div class="dialog-heading"><div class="logo">✳</div><div><h2>Welcome to Genie</h2><p>Personalize your food experience.</p></div><button type="button" class="close" id="closeAccount" aria-label="Close">×</button></div>
+    <div class="tabs"><button type="button" data-mode="demo" class="selected">Quick demo</button><button type="button" data-mode="signup">Sign up</button><button type="button" data-mode="login">Log in</button></div>
+    <div id="credentials" hidden><label>Email<input type="email" id="email" placeholder="you@example.com"></label><label>Password<input type="password" id="password" minlength="8" placeholder="At least 8 characters"></label></div>
+    <div id="profileFields">
+      <div class="field-row"><label>Delivery city<select id="city"></select></label><label>Diet<select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label></div>
+      <label>Default budget (₹)<input type="number" id="budget" min="1" max="100000" value="500"></label>
+      <label>Delivery address<input id="address" placeholder="Optional demo address"></label>
+      <label>Allergens to avoid</label><div class="allergen-list" id="allergenList"></div>
+      <p class="note">Allergy checks use listed menu ingredients. Cross-contact is not guaranteed. ETA uses a city-center demo location unless coordinates are configured.</p>
+    </div>
+    <p class="error" id="authError" role="alert"></p>
+    <button class="primary" type="submit" id="authSubmit">Start ordering</button>
+    <button class="text-btn logout" id="logout" type="button" hidden>Sign out</button>
+  </form>
+</dialog>
+<dialog id="ordersDialog"><div class="dialog-body"><div class="dialog-heading"><h2>My orders</h2><button class="close" id="closeOrders" aria-label="Close">×</button></div><div id="orderList"></div></div></dialog>
+</body></html>

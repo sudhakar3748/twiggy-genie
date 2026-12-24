@@ -1,0 +1,28 @@
+test_allergen_alias (test_integration.Integration.test_allergen_alias) ... ok
+test_auth (test_integration.Integration.test_auth) ... ok
+test_chat_multiturn_quantity (test_integration.Integration.test_chat_multiturn_quantity) ... ok
+test_chat_no_autoplace (test_integration.Integration.test_chat_no_autoplace) ... ok
+test_closed (test_integration.Integration.test_closed) ... ok
+test_concurrent_order (test_integration.Integration.test_concurrent_order) ... ok
+test_dataset (test_integration.Integration.test_dataset) ... ok
+test_diet (test_integration.Integration.test_diet) ... ok
+test_eggetarian (test_integration.Integration.test_eggetarian) ... ok
+test_eta (test_integration.Integration.test_eta) ... ok
+test_high_value (test_integration.Integration.test_high_value) ... ok
+test_isolation_and_confirmation (test_integration.Integration.test_isolation_and_confirmation) ... ok
+test_jain (test_integration.Integration.test_jain) ... ok
+test_mcp_auth_required (test_integration.Integration.test_mcp_auth_required) ... ok
+test_mcp_tools_and_injection (test_integration.Integration.test_mcp_tools_and_injection) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+  self.gen = func(*args, **kwds)
+ok
+test_new_chat_requires_fresh_preview (test_integration.Integration.test_new_chat_requires_fresh_preview) ... ok
+test_profile_change_invalidates_preview (test_integration.Integration.test_profile_change_invalidates_preview) ... ok
+test_signup_login (test_integration.Integration.test_signup_login) ... ok
+test_stale_cart (test_integration.Integration.test_stale_cart) ... ok
+test_strict_turn_budget (test_integration.Integration.test_strict_turn_budget) ... ok
+test_total_budget (test_integration.Integration.test_total_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.825s
+
+OK

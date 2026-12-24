@@ -1,0 +1,6 @@
+.git
+.env
+.venv
+.local_secret
+*.sqlite*
+__pycache__
