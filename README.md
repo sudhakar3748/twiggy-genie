@@ -208,3 +208,17 @@ applied improvements and ran live evaluations.
 - Diet, allergen, budget, injection and confirmation guardrails tested
 
 See [live integration test log](evals/live_integration_test_log.txt).
+
+## Bonus Feature: Voice Ordering
+
+- Browser-based speech-to-text for food requests.
+- Continuous voice recording with manual stop.
+- Text-to-speech playback of Genie responses.
+- Indian English speech recognition.
+- Users can review and edit transcripts before sending.
+- Order placement always requires explicit confirmation.
+- Manually tested on the live deployment.
+
+Voice features depend on browser support, microphone
+permission and speech recognition accuracy.
+
