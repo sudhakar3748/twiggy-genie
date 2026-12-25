@@ -19,17 +19,22 @@ if (Recognition) {
     recognition.interimResults = false;
 
     let listening = false;
+    let baseDraft = "";
 
     recognition.onstart = () => {
         listening = true;
+        baseDraft = voiceInput.value;
         mic.classList.add("listening");
         voiceNotice("Listening... Speak your food request.");
     };
 
     recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
+        const transcript = Array.from(event.results)
+            .map(result => result[0].transcript)
+            .join(" ");
+
         voiceInput.value = (
-            voiceInput.value + " " + transcript
+            baseDraft + " " + transcript
         ).trim().slice(0, 1200);
 
         voiceNotice("Review your request and press Send.");
