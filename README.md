@@ -65,7 +65,7 @@ curl -s -X POST http://localhost:8000/api/eval/token \
 
 Response: `{"token":"..."}`. Use the actual returned token as `Authorization: Bearer <token>` for MCP and REST. Valid diet values: veg, jain, eggetarian, nonveg. City must match one of Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune.
 
-Configure a Streamable HTTP client with URL `http://localhost:8000/mcp` and bearer header. MCP Inspector setup: launch the Inspector using the official package available for your Node version, choose Streamable HTTP transport, set server URL, add Authorization header, Connect → Tools → List tools. The project integration suite verifies the same protocol using the official Python ClientSession; the graphical Inspector still needs a manual test after deployment.
+Configure a Streamable HTTP client with URL `http://localhost:8000/mcp` and bearer header. MCP Inspector setup: launch the Inspector using the official package available for your Node version, choose Streamable HTTP transport, set server URL, add Authorization header, Connect → Tools → List tools. The project integration suite verifies the same protocol using the official Python ClientSession; MCP Inspector was connected and manually tested against the live deployment on 25 December 2026.
 
 | Required tool | Inputs (see actual advertised schemas for optional filters) | Output |
 |---|---|---|
@@ -194,3 +194,17 @@ ChatGPT assisted with architecture, implementation,
 debugging and evaluation scripts. I configured deployment,
 applied improvements and ran live evaluations.
 
+
+## Live Integration Testing — 25 December 2026
+
+- Environment: Render + Neon PostgreSQL
+- Integration tests: 21/21 passed
+- Success rate: 100%
+- Runtime: 69.274 seconds
+- External MCP Inspector: authenticated connection successful
+- All 8 mandatory tools discovered, 11 tools in total
+- Search, menu retrieval, cart, preview, placement and tracking verified
+- Early cancellation verified through the Commerce API integration suite
+- Diet, allergen, budget, injection and confirmation guardrails tested
+
+See [live integration test log](evals/live_integration_test_log.txt).
