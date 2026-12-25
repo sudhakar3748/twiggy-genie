@@ -29,16 +29,16 @@ if (Recognition) {
     };
 
     recognition.onresult = (event) => {
-        const transcript = Array.from(event.results)
-            .map(result => result[0].transcript)
-            .join(" ");
+        const latest = event.results[event.results.length - 1];
+        const transcript = latest[0].transcript.trim();
 
-        voiceInput.value = (
-            baseDraft + " " + transcript
-        ).trim().slice(0, 1200);
+        voiceInput.value = transcript.slice(0, 1200);
 
-        voiceNotice("Review your request and press Send.");
-        voiceInput.focus();
+        voiceNotice(
+            latest.isFinal
+                ? "Review your request and press Send."
+                : "Listening..."
+        );
     };
 
     recognition.onerror = (event) => {
