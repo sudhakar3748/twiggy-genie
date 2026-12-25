@@ -5,6 +5,7 @@
 <title>Twiggy Genie — Your table, your way.</title>
 <link rel="stylesheet" href="/static/styles.css">
 <script defer src="/static/app.js"></script>
+<script defer src="/static/voice.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -37,8 +38,8 @@
     </div>
     <div class="composer-wrap">
       <div class="thinking" id="thinking" hidden><span></span><span></span><span></span> Genie is checking your preferences</div>
-      <form class="composer" id="chatForm"><textarea id="message" rows="1" maxlength="1200" placeholder="Tell Genie what you'd like to eat…" aria-label="Message Genie"></textarea><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form>
-      <div class="disclaimer"><span>◇</span> Always checks listed allergens and diet. Simulated orders, no real payments.</div>
+      <form class="composer" id="chatForm"><textarea id="message" rows="1" maxlength="1200" placeholder="Tell Genie what you'd like to eat…" aria-label="Message Genie"></textarea><button type="button" class="voice-btn" id="voiceMic" aria-label="Speak your request" title="Speak your request">🎙️</button><button type="button" class="voice-btn" id="voiceSpeak" aria-label="Read Genie response" title="Read Genie response">🔊</button><button class="send" id="send" type="submit" aria-label="Send message">↑</button></form>
+      <p id="voiceStatus" role="status" hidden></p><div class="disclaimer"><span>◇</span> Always checks listed allergens and diet. Simulated orders, no real payments.</div>
     </div>
   </main>
   <aside class="cart-panel">
